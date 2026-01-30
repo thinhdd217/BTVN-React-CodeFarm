@@ -1,48 +1,31 @@
 import { useState } from 'react';
 import LightDisplay from './LightDisplay';
+import './App.css';
 
-function TrafficLight() {
-  const [light, setLight] = useState('red');
+const states = [
+  { color: 'red',    text: 'DỪNG'    },
+  { color: 'green',  text: 'ĐI'      },
+  { color: 'yellow', text: 'CHUẨN BỊ' }
+];
+
+export default function TrafficLight() {
+  const [index, setIndex] = useState(0);
+  const current = states[index];
 
   const nextLight = () => {
-    if (light === 'red') {
-      setLight('green');
-    } else if (light === 'green') {
-      setLight('yellow');
-    } else if (light === 'yellow') {
-      setLight('red');
-    }
+    setIndex((prev) => (prev + 1) % 3);
   };
 
   return (
-    <div style={{
-      textAlign: 'center',
-      padding: '40px',
-      maxWidth: '400px',
-      margin: '0 auto'
-    }}>
-      <h2>Đèn giao thông</h2>
+    <div className="traffic-container">
+      <h1>Đèn Giao Thông</h1>
       
-      {/* Truyền trạng thái hiện tại xuống component con */}
-      <LightDisplay light={light} />
+      {/* Truyền props light xuống component con */}
+      <LightDisplay color={current.color} text={current.text} />
       
-      <button
-        onClick={nextLight}
-        style={{
-          marginTop: '30px',
-          padding: '12px 30px',
-          fontSize: '18px',
-          backgroundColor: '#0066cc',
-          color: 'white',
-          border: 'none',
-          borderRadius: '8px',
-          cursor: 'pointer'
-        }}
-      >
-        Next
+      <button className="next-btn" onClick={nextLight}>
+        Chuyển trạng thái
       </button>
     </div>
   );
 }
-
-export default TrafficLight;

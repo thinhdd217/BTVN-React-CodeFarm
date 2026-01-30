@@ -1,40 +1,78 @@
-/* src/TrafficLight.css */
+/* ... (các style chung khác giữ nguyên nếu có) */
+
+/* Traffic Light container */
 .traffic-container {
+  background: white;
+  padding: 40px 32px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
   text-align: center;
-  padding: 40px;
-  max-width: 400px;
-  margin: 0 auto;
+  max-width: 420px;
+  width: 90%;
+  margin: 40px auto;
 }
 
-.light-circle {
-  width: 180px;
-  height: 180px;
-  margin: 40px auto;
+.traffic-container h1 {
+  font-size: 2.2rem;
+  color: #1e293b;
+  margin-bottom: 1.8rem;
+}
+
+/* Đèn giao thông (dùng chung cho LightDisplay) */
+.traffic-light {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 2.5rem;
   border-radius: 50%;
+  border: 12px solid #1e293b;
+  box-shadow: 
+    inset 0 0 30px rgba(0,0,0,0.4),
+    0 15px 40px rgba(0,0,0,0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 32px;
+  font-size: 3rem;
   font-weight: bold;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-  border: 8px solid #333;
+  color: white;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.red    { background-color: red;    }
-.yellow { background-color: orange; }
-.green  { background-color: green;  }
+.traffic-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 10px 30px rgba(255,255,255,0.3);
+  pointer-events: none;
+}
 
+/* Màu sắc */
+.traffic-light.red    { background: #ef4444; }
+.traffic-light.yellow { background: #f59e0b; }
+.traffic-light.green  { background: #10b981; }
+
+/* Nút */
 .next-btn {
-  padding: 12px 30px;
-  font-size: 18px;
-  background-color: #0066cc;
+  padding: 14px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background: #3b82f6;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 .next-btn:hover {
-  background-color: #0055aa;
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+.next-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
 }
