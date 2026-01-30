@@ -1,104 +1,40 @@
-.game-container {
-  max-width: 520px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background: #f8fafc;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  font-family: system-ui, -apple-system, sans-serif;
+/* src/TrafficLight.css */
+.traffic-container {
   text-align: center;
+  padding: 40px;
+  max-width: 400px;
+  margin: 0 auto;
 }
 
-h1 {
-  color: #1e293b;
-  margin-bottom: 1.5rem;
-}
-
-.controls select {
-  padding: 0.6rem 1rem;
-  font-size: 1.05rem;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-}
-
-.info {
-  margin: 1.5rem 0;
-  min-height: 90px;
-}
-
-.message {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin: 0.8rem 0;
-}
-
-.message.won  { color: #16a34a; }
-.message.lost { color: #dc2626; }
-
-.guess-input {
+.light-circle {
+  width: 180px;
+  height: 180px;
+  margin: 40px auto;
+  border-radius: 50%;
   display: flex;
-  gap: 12px;
+  align-items: center;
   justify-content: center;
-  margin: 1.5rem 0;
-}
-
-.guess-input input {
-  width: 140px;
-  padding: 0.9rem;
-  font-size: 1.3rem;
-  border: 2px solid #3b82f6;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.guess-input button,
-.play-again {
-  padding: 0.9rem 1.8rem;
-  font-size: 1.1rem;
-  border: none;
-  border-radius: 10px;
   color: white;
+  font-size: 32px;
+  font-weight: bold;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  border: 8px solid #333;
+}
+
+.red    { background-color: red;    }
+.yellow { background-color: orange; }
+.green  { background-color: green;  }
+
+.next-btn {
+  padding: 12px 30px;
+  font-size: 18px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-.guess-input button {
-  background: #3b82f6;
+.next-btn:hover {
+  background-color: #0055aa;
 }
-
-.guess-input button:hover { background: #2563eb; }
-
-.play-again {
-  background: #10b981;
-  padding: 1rem 3rem;
-  font-size: 1.25rem;
-  margin: 1.5rem 0;
-}
-
-.play-again:hover { background: #059669; }
-
-.history h3 {
-  margin: 2rem 0 1rem;
-  color: #475569;
-}
-
-.guesses-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-.guess-bubble {
-  width: 52px;
-  height: 52px;
-  line-height: 52px;
-  border-radius: 50%;
-  font-weight: bold;
-  color: white;
-  background: #94a3b8;
-}
-
-.very-close { background: #22c55e; }
-.close      { background: #eab308; }
-.medium     { background: #f97316; }
-.far        { background: #ef4444; }
